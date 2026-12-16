@@ -455,6 +455,14 @@ html[data-motion="off"] :is(.logo-core,.logo-orbit,.logo-trace),html[data-motion
 .cover-flight { position:fixed; z-index:24;pointer-events:none;object-fit:cover;object-position:center 43%;transform-origin:top left }
 .logo-paused :is(.logo-core,.logo-orbit,.logo-trace) { animation-play-state:paused }
 @media(prefers-reduced-motion:reduce){.cover-flight{display:none}}
+
+/* Keep the intrinsic width of the scrolling skill labels inside their lane. */
+#skills-marquees { min-width:0; max-width:100%; overflow:hidden }
+@media (max-width:370px) {
+  .stage-tools { gap:.2rem }
+  .stage-tools .icon { min-width:44px }
+  #project-carousel .project-picker { min-width:27px; min-height:44px }
+}
 </style>
 </head>
 <body>
