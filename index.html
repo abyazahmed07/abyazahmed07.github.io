@@ -463,6 +463,35 @@ html[data-motion="off"] :is(.logo-core,.logo-orbit,.logo-trace),html[data-motion
   .stage-tools .icon { min-width:44px }
   #project-carousel .project-picker { min-width:27px; min-height:44px }
 }
+
+/* Shared phone layout rhythm for About, Work, Notes and Contact. */
+@media(min-width:768px) {
+  .section-index details > .index-links { display:flex; }
+}
+@media(max-width:767px) {
+  #about .view-head { padding-bottom:var(--s24) }
+  #about .index-layout { display:block }
+  #about .content-section { border-bottom:1px solid var(--steel); padding-block:var(--s32); scroll-margin-top:var(--s16) }
+  #about .section-bar { padding-bottom:var(--s8); margin-bottom:var(--s16) }
+  #about .section-bar span:first-child { display:none }
+  #about .section-bar { justify-content:flex-start }
+  #about .section-body { display:block }
+  #about .section-body > h2 { margin-bottom:var(--s16) }
+  #about .section-body > .stack { gap:var(--s16) }
+  #about .record,.skill-card,.about-metric { padding:var(--s16) }
+  #about .timeline { padding-left:var(--s16); gap:var(--s16) }
+  #about .timeline > li { background:var(--graphite);border:1px solid var(--steel);border-radius:var(--s4);padding:var(--s16) }
+  #about .timeline li::before { left:calc(-1 * var(--s16) - 5px);top:var(--s24) }
+  #about .timeline h3 { font-size:1.25rem; line-height:1.15 }
+  .section-index details { border-radius:var(--s4);background:var(--graphite) }
+  .section-index details > summary { min-height:44px; padding:.65rem var(--s8);line-height:1.35 }
+  .section-index details[open] > .index-links { max-height:min(48dvh,24rem);overflow:auto }
+  .section-index .index-links a { min-height:44px;display:flex;align-items:center }
+}
+@media(min-width:360px) and (max-width:767px) {
+  #about .about-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--s8) }
+  #about .about-metric { padding:var(--s8) var(--s16) var(--s16) }
+}
 </style>
 </head>
 <body>
@@ -1104,6 +1133,12 @@ function initNavigation() {
     const link = event.target.closest('a[href^="#"]');
     if (!link) return;
     const path = link.hash.slice(1);
+    if (link.hasAttribute("data-section")) {
+      event.preventDefault();
+      if (innerWidth<768) link.closest("details").open=false;
+      jumpSection(path);
+      return;
+    }
     if (path === "content" || path === "intro" || path === "project-carousel" || path === "featured-projects" || path === "experience" || path === "skills" || path === "achievements" || path === "top") {
       event.preventDefault();
       if (booting) return;
@@ -1112,7 +1147,6 @@ function initNavigation() {
       if (target instanceof HTMLElement) { if (!target.hasAttribute("tabindex")) target.tabIndex = -1; target.focus({preventScroll:true}); }
       return;
     }
-    if (link.hasAttribute("data-section")) { event.preventDefault(); jumpSection(path); return; }
     if (!resolve(path)) return;
     const card = link.closest(".tile,.flagship-card");
     const cover = card?.querySelector(".project-cover") ||
@@ -1763,7 +1797,7 @@ function initLoader() {
 }
 addEventListener("resize",()=>{
   clearTimeout(refreshTimer);refreshTimer=setTimeout(()=>{
-    metricsDirty=true;scrollDirty=true;if(enhanced)window.ScrollTrigger.refresh();schedule();
+    metricsDirty=true;scrollDirty=true;syncSectionIndex();if(enhanced)window.ScrollTrigger.refresh();schedule();
   },140);
 },{passive:true});
 addEventListener("load",()=>{metricsDirty=true;if(enhanced)window.ScrollTrigger.refresh();schedule();},{once:true});
@@ -1884,7 +1918,7 @@ function makeIndex(nav,targets) {
     targets.map(([id,label])=>'<a data-section href="#'+id+'">'+E(label)+'</a>').join("")+'</div></details>';
   const details = $("details",nav);
   details.open = innerWidth >= 768;
-  nav.addEventListener("click",event=>{if(innerWidth<768 && event.target.closest("[data-section]"))details.open=false;},{once:false});
+  nav.dataset.indexLayout=innerWidth>=768?"wide":"compact";
 }
 function buildIndexes() {
   if(!$("#about .section-index details"))makeIndex($("#about .section-index"),sectionTargets);
@@ -1911,6 +1945,10 @@ function buildIndexes() {
   syncSectionIndex();
 }
 function syncSectionIndex() {
+  const layout=innerWidth>=768?"wide":"compact";
+  for(const nav of $$(".section-index[data-index-layout]")){
+    if(nav.dataset.indexLayout!==layout){nav.dataset.indexLayout=layout;$("details",nav).open=layout==="wide";}
+  }
   $("#quick-top").hidden=scrollY<innerHeight;
   const view=$(".view:not([hidden])"), links=view?$$(".section-index a",view):[];
   let active=links[0];
