@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Triage, assign and resolve a sample customer queue.">
+<meta name="theme-color" content="#101012">
+<title>Query Inbox | Abyaz Ahmed</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><a href="../">Abyaz Ahmed / Mini tools</a><a href="https://abyazahmed07.github.io/#portfolio">Portfolio</a></header>
+<main>
+  <div class="hero tool-hero"><img class="cover" src="cover.webp" alt="" width="508" height="508">
+    <p class="eyebrow">Tool 04 / Portfolio demos</p>
+    <h1>Query Inbox</h1>
+    <p class="muted">Triage, assign and resolve a sample customer queue.</p>
+  </div>
+  <div class="grid"><form id="ticket" class="panel stack"><h2>Add a query</h2><label>Subject<input name="subject" required maxlength="100"></label><label>Message<textarea name="message" rows="3" required maxlength="600"></textarea></label><label>Category<select name="category"><option>Delivery</option><option>Returns</option><option>Product</option><option>Other</option></select></label><label>Priority<select name="priority"><option>Normal</option><option>High</option></select></label><button>Add query</button><p class="muted">Saved in this browser. Use fictional records for the demo.</p></form><section class="panel stack"><h2>Queue</h2><div class="metrics" id="metrics"></div><div class="field-pair"><label>Search<input id="search" type="search"></label><label>Status<select id="filter"><option>All</option><option>Open</option><option>In progress</option><option>Resolved</option></select></label></div><div id="queue" class="queue"></div><div class="actions"><button id="export" class="secondary">Export queue</button><button id="reset" class="secondary">Restore sample queue</button></div></section></div>
+  <p id="status" class="status" role="status"></p>
+</main>
+<footer>Client-side demo. Your inputs are processed in your browser.</footer>
+</body>
+</html>

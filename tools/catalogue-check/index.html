@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Validate product listings before upload.">
+<meta name="theme-color" content="#101012">
+<title>Catalogue Check | Abyaz Ahmed</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><a href="../">Abyaz Ahmed / Mini tools</a><a href="https://abyazahmed07.github.io/#portfolio">Portfolio</a></header>
+<main>
+  <div class="hero tool-hero"><img class="cover" src="cover.webp" alt="" width="508" height="508">
+    <p class="eyebrow">Tool 01 / Portfolio demos</p>
+    <h1>Catalogue Check</h1>
+    <p class="muted">Validate product listings before upload.</p>
+  </div>
+  <div class="grid"><form id="check" class="panel stack"><h2>Product data</h2><label>Upload CSV<input id="file" type="file" accept=".csv,text/csv"></label><label>Or paste CSV<textarea id="csv" rows="10" required></textarea></label><p class="muted">Headers: sku, title, image_url, price, sale_price, size, color. Leave sale_price blank for full-price products.</p><div class="actions"><button>Check catalogue</button><button class="secondary" id="sample" type="button">Load sample</button></div></form><section class="panel stack"><h2>Validation results</h2><div id="metrics" class="metrics"></div><div id="results" class="table-wrap"></div><button class="secondary" id="export" disabled>Export issues CSV</button></section></div>
+  <p id="status" class="status" role="status"></p>
+</main>
+<footer>Client-side demo. Your inputs are processed in your browser.</footer>
+</body>
+</html>

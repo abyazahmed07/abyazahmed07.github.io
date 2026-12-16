@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare two ad periods and see what changed.">
+<meta name="theme-color" content="#101012">
+<title>Campaign Pulse | Abyaz Ahmed</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><a href="../">Abyaz Ahmed / Mini tools</a><a href="https://abyazahmed07.github.io/#portfolio">Portfolio</a></header>
+<main>
+  <div class="hero tool-hero"><img class="cover" src="cover.webp" alt="" width="508" height="508">
+    <p class="eyebrow">Tool 02 / Portfolio demos</p>
+    <h1>Campaign Pulse</h1>
+    <p class="muted">Compare two ad periods and see what changed.</p>
+  </div>
+  <div class="grid"><form id="campaign" class="panel stack"><h2>Period data</h2><label>Currency<select id="currency"><option>BDT</option><option>USD</option></select></label><div id="periods" class="field-pair"></div><div class="actions"><button>Compare periods</button><button type="button" class="secondary" id="sample">Load sample</button></div></form><section class="panel stack"><h2>Comparison</h2><div id="comparison" class="table-wrap"></div><div id="chart" class="chart"></div><button class="secondary" id="export">Export comparison</button></section></div>
+  <p id="status" class="status" role="status"></p>
+</main>
+<footer>Client-side demo. Your inputs are processed in your browser.</footer>
+</body>
+</html>

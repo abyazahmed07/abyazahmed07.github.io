@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Draft a page title, description and outline with a live search snippet preview.">
+<meta name="theme-color" content="#101012">
+<title>SEO Page Brief | Abyaz Ahmed</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><a href="../">Abyaz Ahmed / Mini tools</a><a href="https://abyazahmed07.github.io/#portfolio">Portfolio</a></header>
+<main>
+  <div class="hero tool-hero"><img class="cover" src="cover.webp" alt="" width="508" height="508">
+    <p class="eyebrow">Tool 03 / Portfolio demos</p>
+    <h1>SEO Page Brief</h1>
+    <p class="muted">Draft a page title, description and outline with a live search snippet preview.</p>
+  </div>
+  <div class="grid"><form id="brief" class="panel stack"><h2>Page inputs</h2><label>Target phrase<input name="phrase" required maxlength="90"></label><label>Brand or site name<input name="brand" required maxlength="50"></label><label>Page URL<input name="url" type="url" required></label><label>Page benefit<input name="benefit" required maxlength="140"></label><div class="actions"><button>Generate draft</button><button type="button" class="secondary" id="sample">Load sample</button></div></form><section class="panel stack"><h2>Editable draft</h2><label>Page title<input id="title" maxlength="200"></label><label>Meta description<textarea id="description" rows="3" maxlength="400"></textarea></label><p id="lengths" class="muted"></p><div class="snippet stack" aria-label="Illustrative search result preview"><p id="url-preview" class="muted"></p><h3 id="title-preview"></h3><p id="desc-preview"></p></div><div><h3>Suggested outline</h3><ol id="outline"></ol></div><button id="copy" class="secondary" type="button">Copy brief</button></section></div>
+  <p id="status" class="status" role="status"></p>
+</main>
+<footer>Client-side demo. Your inputs are processed in your browser.</footer>
+</body>
+</html>

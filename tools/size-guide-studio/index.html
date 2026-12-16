@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Build and export an embeddable footwear size guide.">
+<meta name="theme-color" content="#101012">
+<title>Size Guide Studio | Abyaz Ahmed</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><a href="../">Abyaz Ahmed / Mini tools</a><a href="https://abyazahmed07.github.io/#portfolio">Portfolio</a></header>
+<main>
+  <div class="hero tool-hero"><img class="cover" src="cover.webp" alt="" width="508" height="508">
+    <p class="eyebrow">Tool 05 / Portfolio demos</p>
+    <h1>Size Guide Studio</h1>
+    <p class="muted">Build and export an embeddable footwear size guide.</p>
+  </div>
+  <div class="grid"><form id="size-form" class="panel stack"><h2>Size table</h2><label>Guide title<input id="guide-title" maxlength="100" required></label><label>Measurements in millimetres<textarea id="sizes" rows="9" required></textarea></label><p class="muted">One row per size. Format: EU,UK,US,foot length in mm. Use the sample to see the format.</p><div class="actions"><button>Update guide</button><button class="secondary" type="button" id="sample">Load sample</button></div></form><section class="panel stack"><h2 id="preview-title">Size guide</h2><label>Display unit<select id="unit"><option value="mm">Millimetres</option><option value="cm">Centimetres</option><option value="in">Inches</option></select></label><div id="guide" class="table-wrap"></div><button class="secondary" id="copy">Copy table HTML</button><button class="secondary" id="export">Export CSV</button><p class="muted">Sample sizes are illustrative. Use the actual brand size chart when publishing.</p></section></div>
+  <p id="status" class="status" role="status"></p>
+</main>
+<footer>Client-side demo. Your inputs are processed in your browser.</footer>
+</body>
+</html>
